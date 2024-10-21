@@ -53,8 +53,7 @@ public class Triangle {
      */
     public double getArea() {
         if (!isImpossible()) {
-            return Math.sqrt(getPerimeter()
-                    / 2
+            return Math.sqrt(getPerimeter()/ 2
                     * (getPerimeter() / 2 - side1)
                     * (getPerimeter() / 2 - side2)
                     * (getPerimeter() / 2 - side3));
@@ -153,8 +152,15 @@ public class Triangle {
         if (side1 <= 0 || side2 <= 0 || side3 <= 0) {
             return true;
         }
-        return false;
+
+        if (side1 + side2 <= side3 ||
+                side1 + side3 <= side2 ||
+                side2 + side3 <= side1){
+            return true;
+        };
+    return false;
     }
+
 
 }
 
