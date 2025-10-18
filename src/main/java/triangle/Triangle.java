@@ -108,11 +108,9 @@ public class Triangle {
      * @return true if all three sides have equal length.
      */
     public boolean isEquilateral() {
-        if (side1 == side3) {
-            return true;
-        }
-        return false;
+        return side1 == side2 && side2 == side3;
     }
+
 
     /**
      * Checks if the triangle is right-angled. Note: right-angled triangle
@@ -122,16 +120,13 @@ public class Triangle {
      * alterei este metodo...
      */
     public boolean isRightAngled() {
-        int[] sides = new int[]{side1, side2, side3};
-        if(this.side1*this.side1==(this.side2*this.side2)+(this.side3*this.side3)){
-            return true;
+        int a2 = side1 * side1;
+        int b2 = side2 * side2;
+        int c2 = side3 * side3;
 
-        }else{
-            return false;
-        }
-
-
+        return (a2 == b2 + c2) || (b2 == a2 + c2) || (c2 == a2 + b2);
     }
+
 
     /**
      * Checks if the triangle is scalene.
